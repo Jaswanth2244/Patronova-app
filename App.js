@@ -6480,7 +6480,9 @@ function makeStyles(c) {
       borderRadius: 2,
       backgroundColor: c.gold,
     },
-screen: { flex: 1, backgroundColor: c.bg, width: '100%', maxWidth: 480, alignSelf: 'center', height: Platform.OS === 'web' ? '100dvh' : undefined, overflow: 'hidden' },    loginScreen: {
+screen: { flex: 1, backgroundColor: c.bg, width: '100%', maxWidth: 480, alignSelf: 'center', height: Platform.OS === 'web' ? '100dvh' : undefined, overflow: 'hidden' }, 
+    content: { paddingHorizontal: 20, paddingTop: 52, width: '100%', maxWidth: 480, alignSelf: 'center' },
+    loginScreen: {
       backgroundColor: c.bg,
       paddingHorizontal: 24,
       justifyContent: 'center',
