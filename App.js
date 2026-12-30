@@ -648,6 +648,7 @@ export default function App() {
   const [recovery, setRecovery] = useState(Platform.OS === 'web' && window.location.hash.includes('type=recovery'));
   const [newPass, setNewPass] = useState('');
   const [confirmPass, setConfirmPass] = useState('');
+  const [currentPass, setCurrentPass] = useState('');
   const [legalPage, setLegalPage] = useState(null);
   const [adminReports, setAdminReports] = useState([]);
   const [adminStats, setAdminStats] = useState({
@@ -2463,6 +2464,30 @@ export default function App() {
     setAuthMode('login');
     if (Platform.OS === 'web') window.history.replaceState(null, '', window.location.pathname);
     showToast('Password changed, login with new password');
+  }
+  async function updatePasswordSettings() {
+    if (!currentPass) return showToast('Enter your current password', 'error');
+    if (!strongPassword(newPass))
+      return showToast('Password: 8+ chars, uppercase, lowercase, number, symbol', 'error');
+    if (newPass !== confirmPass)
+      return showToast('Passwords do not match', 'error');
+    setLoading(true);
+    const { error: e1 } = await supabase.auth.signInWithPassword({
+      email: user.email,
+      password: currentPass,
+    });
+    if (e1) {
+      setLoading(false);
+      return showToast('Current password is wrong', 'error');
+    }
+    const { error } = await supabase.auth.updateUser({ password: newPass });
+    setLoading(false);
+    if (error) return showToast(error.message, 'error');
+    setCurrentPass('');
+    setNewPass('');
+    setConfirmPass('');
+    go('settings');
+    showToast('Password changed successfully');
   }
   async function loadAdmin() {
     const [r, u, b, p] = await Promise.all([
@@ -5765,6 +5790,12 @@ export default function App() {
                       profile.is_private ? 'Private account' : 'Public account',
                       'privacy',
                     ],
+                          [
+                      '🔑',
+                      'Change Password',
+                      'Update your account password',
+                      'changePassword',
+                    ],
                   ].map(([icon, title, sub, scr]) => (
                     <TouchableOpacity
                       key={scr}
@@ -6004,6 +6035,36 @@ export default function App() {
                       Only accepted followers can see your posts
                     </Text>
                   </TouchableOpacity>
+                </>
+              )}
+              {screen === 'changePassword' && (
+                <>
+                  <View style={s.profileHeader}>
+                    <Text style={[s.heading, { marginBottom: 0 }]}>
+                      Change Password
+                    </Text>
+                    <TouchableOpacity
+                      style={s.settingsBtn}
+                      onPress={() => go('settings')}>
+                      <Text style={s.settingsBtnText}>‹ Back</Text>
+                    </TouchableOpacity>
+                  </View>
+                  <View style={s.inputWrap}>
+                    <TextInput style={s.inputInner} placeholder="Current password" placeholderTextColor={c.sub} secureTextEntry value={currentPass} onChangeText={setCurrentPass} />
+                  </View>
+                  <View style={s.inputWrap}>
+                    <TextInput style={s.inputInner} placeholder="New password" placeholderTextColor={c.sub} secureTextEntry value={newPass} onChangeText={setNewPass} />
+                  </View>
+                  <View style={s.inputWrap}>
+                    <TextInput style={s.inputInner} placeholder="Confirm new password" placeholderTextColor={c.sub} secureTextEntry value={confirmPass} onChangeText={setConfirmPass} />
+                  </View>
+                  {loading ? (
+                    <ActivityIndicator color={c.gold} style={{ marginTop: 20 }} />
+                  ) : (
+                    <TouchableOpacity style={s.primaryBtn} onPress={updatePasswordSettings}>
+                      <Text style={s.primaryText}>Change Password</Text>
+                    </TouchableOpacity>
+                  )}
                 </>
               )}
 
