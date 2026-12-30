@@ -1,11 +1,35 @@
-# Sample Snack app
+# Patronova
 
-Open the `App.js` file to start writing some code. You can preview the changes directly on your phone or tablet by scanning the **QR code** or use the iOS or Android emulators. When you're done, click **Save** and share the link!
+Patronova is a community support app where people can post bills they need help with, and others can support them by paying or contributing.
 
-When you're ready to see everything that Expo provides (or if you want to use your own editor) you can **Download** your project and use it with [expo cli](https://docs.expo.dev/get-started/installation/#expo-cli)).
+## Features
 
-All projects created in Snack are publicly available, so you can easily share the link to this project via link, or embed it on a web page with the `<>` button.
+- Create an account and set up your profile
+- Post bills with images and description
+- Browse and search bills posted by others
+- Reserve a bill and upload payment proof
+- Bill owner can confirm or reject the payment
+- Follow other users and accept follow requests
+- Chat with other users
+- Like, comment, and report posts
+- Private account option
+- Notifications for follows, likes, comments, and payments
 
-If you're having problems, you can tweet to us [@expo](https://twitter.com/expo) or ask in our [forums](https://forums.expo.dev/c/expo-dev-tools/61) or [Discord](https://chat.expo.dev/).
+## Tech Stack
 
-Snack is Open Source. You can find the code on the [GitHub repo](https://github.com/expo/snack).
+- Frontend: React
+- Backend: Supabase
+- Database: PostgreSQL
+- Authentication: Supabase Auth
+- Storage: Supabase Storage
+
+## Security
+
+- Row Level Security (RLS) enabled on all tables
+- Payment proofs and chat images are stored in private buckets
+- File size and file type restrictions on uploads
+- Admin access is verified in the database
+
+## About
+
+Patronova is built to connect people who need support with people who are willing to help.
