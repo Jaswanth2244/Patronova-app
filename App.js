@@ -3903,7 +3903,7 @@ export default function App() {
   if (!user)
     return (
       <KeyboardAvoidingView
-        style={{ flex: 1 }}
+        style={s.screen}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
         <Animated.View style={pageStyle}>
           <ScrollView
@@ -4304,6 +4304,7 @@ export default function App() {
       {Toast()}
       <Animated.View style={pageStyle}>
         <ScrollView
+          style={{ flex: 1 }}
           contentContainerStyle={s.content}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
@@ -6479,8 +6480,7 @@ function makeStyles(c) {
       borderRadius: 2,
       backgroundColor: c.gold,
     },
-    screen: { flex: 1, backgroundColor: c.bg },
-    content: { paddingHorizontal: 20, paddingTop: 52 },
+    screen: { flex: 1, backgroundColor: c.bg, width: '100%', maxWidth: 480, alignSelf: 'center' },    content: { paddingHorizontal: 20, paddingTop: 52 },
     loginScreen: {
       backgroundColor: c.bg,
       paddingHorizontal: 24,
@@ -7632,7 +7632,7 @@ function makeStyles(c) {
       justifyContent: 'space-around',
       paddingBottom: 12,
     },
-    navBtn: { width: 64, alignItems: 'center', justifyContent: 'center' },
+    navBtn: { width: 56, alignItems: 'center', justifyContent: 'center' },
     icon3d: {
       width: 44,
       height: 40,
