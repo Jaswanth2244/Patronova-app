@@ -2444,10 +2444,7 @@ export default function App() {
     );
     setLoading(false);
     if (error) return showToast(error.message, 'error');
-    showToast('Password reset link sent to your Gmail');
-    showToast(
-      'Check your Gmail, reset link sent to ' + form.email.trim().toLowerCase()
-    );
+    showToast('If an account exists, a reset link has been sent to your Gmail');
   }
   async function changePassword() {
     if (!strongPassword(newPass))
