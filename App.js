@@ -32,7 +32,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
     storage: AsyncStorage,
     autoRefreshToken: true,
     persistSession: true,
-    detectSessionInUrl: false,
+    detectSessionInUrl: Platform.OS === 'web',
   },
 });
 const ALLOWED = [
@@ -3926,21 +3926,21 @@ export default function App() {
     );
   if (recovery)
     return (
-      <View style={[s.screen, { justifyContent: 'center', paddingHorizontal: 24 }]}>
+      <View style={[s.screen, { justifyContent: 'center', paddingHorizontal: 24, alignItems: 'center' }]}>
         {Toast()}
         <Text style={s.logoBig}>PATRONOVA</Text>
         <Text style={[s.quoteSub, { marginBottom: 24 }]}>SET NEW PASSWORD</Text>
-        <View style={s.inputWrap}>
-          <TextInput style={s.inputInner} placeholder="New password" placeholderTextColor={c.sub} secureTextEntry value={newPass} onChangeText={setNewPass} />
+        <View style={[s.inputWrap, { width: '100%' }]}>          
+        <TextInput style={s.inputInner} placeholder="New password" placeholderTextColor={c.sub} secureTextEntry value={newPass} onChangeText={setNewPass} />
         </View>
-        <View style={s.inputWrap}>
+        <View style={[s.inputWrap, { width: '100%' }]}>
           <TextInput style={s.inputInner} placeholder="Confirm new password" placeholderTextColor={c.sub} secureTextEntry value={confirmPass} onChangeText={setConfirmPass} />
         </View>
         {loading ? (
           <ActivityIndicator color={c.gold} style={{ marginTop: 20 }} />
         ) : (
           <TouchableOpacity style={s.primaryBtn} onPress={changePassword}>
-            <Text style={s.primaryText}>Change Password</Text>
+            <Text style={[s.primaryBtn, { width: '100%' }]}>Change Password</Text>
           </TouchableOpacity>
         )}
       </View>
