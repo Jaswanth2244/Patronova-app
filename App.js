@@ -645,6 +645,9 @@ export default function App() {
 
   const [user, setUser] = useState(null);
   const [authMode, setAuthMode] = useState('login');
+  const [recovery, setRecovery] = useState(false);
+  const [newPass, setNewPass] = useState('');
+  const [confirmPass, setConfirmPass] = useState('');
   const [legalPage, setLegalPage] = useState(null);
   const [adminReports, setAdminReports] = useState([]);
   const [adminStats, setAdminStats] = useState({
@@ -1193,6 +1196,9 @@ export default function App() {
     loadData();
   }, [loadData, screen]);
   useEffect(() => {
+      const { data: listener } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') setRecovery(true);
+    });
     (async () => {
       const { data } = await supabase.auth.getSession();
       const u = data?.session?.user;
@@ -2442,6 +2448,24 @@ export default function App() {
     showToast(
       'Check your Gmail, reset link sent to ' + form.email.trim().toLowerCase()
     );
+  }
+  async function changePassword() {
+    if (!strongPassword(newPass))
+      return showToast('Password: 8+ chars, uppercase, lowercase, number, symbol', 'error');
+    if (newPass !== confirmPass)
+      return showToast('Passwords do not match', 'error');
+    setLoading(true);
+    const { error } = await supabase.auth.updateUser({ password: newPass });
+    setLoading(false);
+    if (error) return showToast(error.message, 'error');
+    await supabase.auth.signOut();
+    setRecovery(false);
+    setNewPass('');
+    setConfirmPass('');
+    setUser(null);
+    setAuthMode('login');
+    if (Platform.OS === 'web') window.history.replaceState(null, '', window.location.pathname);
+    showToast('Password changed, login with new password');
   }
   async function loadAdmin() {
     const [r, u, b, p] = await Promise.all([
@@ -3898,6 +3922,27 @@ export default function App() {
           </TouchableOpacity>
           <View style={{ height: 50 }} />
         </ScrollView>
+      </View>
+    );
+  if (recovery)
+    return (
+      <View style={[s.screen, { justifyContent: 'center', paddingHorizontal: 24 }]}>
+        {Toast()}
+        <Text style={s.logoBig}>PATRONOVA</Text>
+        <Text style={[s.quoteSub, { marginBottom: 24 }]}>SET NEW PASSWORD</Text>
+        <View style={s.inputWrap}>
+          <TextInput style={s.inputInner} placeholder="New password" placeholderTextColor={c.sub} secureTextEntry value={newPass} onChangeText={setNewPass} />
+        </View>
+        <View style={s.inputWrap}>
+          <TextInput style={s.inputInner} placeholder="Confirm new password" placeholderTextColor={c.sub} secureTextEntry value={confirmPass} onChangeText={setConfirmPass} />
+        </View>
+        {loading ? (
+          <ActivityIndicator color={c.gold} style={{ marginTop: 20 }} />
+        ) : (
+          <TouchableOpacity style={s.primaryBtn} onPress={changePassword}>
+            <Text style={s.primaryText}>Change Password</Text>
+          </TouchableOpacity>
+        )}
       </View>
     );
   if (!user)
