@@ -3928,6 +3928,7 @@ export default function App() {
     return (
       <View style={[s.screen, { justifyContent: 'center', paddingHorizontal: 24, alignItems: 'center' }]}>
         {Toast()}
+        <Image source={require('./assets/logo.png')} style={s.logoImg} resizeMode="cover" />
         <Text style={s.logoBig}>PATRONOVA</Text>
         <Text style={[s.quoteSub, { marginBottom: 24 }]}>SET NEW PASSWORD</Text>
         <View style={[s.inputWrap, { width: '100%' }]}>          
