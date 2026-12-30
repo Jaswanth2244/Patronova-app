@@ -3941,7 +3941,7 @@ export default function App() {
           <ActivityIndicator color={c.gold} style={{ marginTop: 20 }} />
         ) : (
           <TouchableOpacity style={s.primaryBtn} onPress={changePassword}>
-            <Text style={[s.primaryBtn, { width: '100%' }]}>Change Password</Text>
+          <Text style={s.primaryText}>Change Password</Text>
           </TouchableOpacity>
         )}
       </View>
