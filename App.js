@@ -645,7 +645,7 @@ export default function App() {
 
   const [user, setUser] = useState(null);
   const [authMode, setAuthMode] = useState('login');
-  const [recovery, setRecovery] = useState(false);
+  const [recovery, setRecovery] = useState(Platform.OS === 'web' && window.location.hash.includes('type=recovery'));
   const [newPass, setNewPass] = useState('');
   const [confirmPass, setConfirmPass] = useState('');
   const [legalPage, setLegalPage] = useState(null);
