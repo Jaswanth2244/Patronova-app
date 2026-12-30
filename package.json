@@ -14,7 +14,9 @@
     "react-native-paper": "4.9.2",
     "@supabase/supabase-js": "^2.45.0",
     "@react-native-community/datetimepicker": "9.2.1",
-    "@react-native-async-storage/async-storage": "2.2.0"
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "react-dom":"19.3.0",
+    "react-native-web":"*"
   },
   "scripts": {
     "start": "expo start",
