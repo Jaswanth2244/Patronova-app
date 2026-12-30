@@ -6481,7 +6481,7 @@ function makeStyles(c) {
       backgroundColor: c.gold,
     },
 screen: { flex: 1, backgroundColor: c.bg, width: '100%', maxWidth: 480, alignSelf: 'center', height: Platform.OS === 'web' ? '100dvh' : undefined, overflow: 'hidden' }, 
-    content: { paddingHorizontal: 20, paddingTop: 52, width: '100%', maxWidth: 480, alignSelf: 'center' },
+    content: { paddingHorizontal: 20, paddingTop: Platform.OS =='web' ? 16 : 52, width: '100%', maxWidth: 480, alignSelf: 'center' },
     loginScreen: {
       backgroundColor: c.bg,
       paddingHorizontal: 24,
